@@ -1,0 +1,21 @@
+﻿# Secrets & environment variables
+.env
+.env.local
+backend/.env
+frontend/.env.local
+*.db
+*.sqlite3
+__pycache__/
+.venv/
+venv/
+node_modules/
+frontend/.next/
+
+.env
+.env.local
+*.db
+.venv/
+venv/
+node_modules/
+.next/
+__pycache__/

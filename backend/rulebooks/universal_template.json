@@ -1,0 +1,75 @@
+{
+  "industry_id": "universal_template",
+  "display_name": "Hybrid / Custom Industry Turnkey",
+  "description": "Extensible multi-industry engineering & turnkey proposal framework supporting Hybrid Tooling+Robotics as well as custom domains (Aerospace, Energy, Pharma, IT/AI, Heavy Machinery).",
+  "application_types": [
+    "Hybrid Tooling + Robotic Automation Turnkey",
+    "Custom Industrial / Enterprise Engineering Scope"
+  ],
+  "technical_standards": [
+    "Domain-relevant ISO / IEC / ASME / ASTM / IEEE / GMP standards (synthesized via Google Search for custom industries)",
+    "Formal Requirements Traceability & Compliance Matrix",
+    "Factory Acceptance Test (FAT) & Site Acceptance Test (SAT) Governance",
+    "Risk Management, Functional Safety & Environmental Compliance"
+  ],
+  "mandatory_deliverables": [
+    "Executive Technical Architecture & Scope Specification",
+    "Full Compliance Matrix with Deviation & Clarification Tracking",
+    "Itemized BOM / Commercial Costing Schedule",
+    "Master Project Schedule & Milestone Sign-off Plan",
+    "Assumptions, Exclusions, Warranty & Change Request Governance"
+  ],
+  "minimum_viable_fields": [
+    "Client Name & Location / Operating Region",
+    "Industry Domain & Core Scope Objective",
+    "Key Performance / Throughput / Quality KPIs",
+    "Applicable Regulatory or Technical Standards",
+    "Target Delivery / Go-Live Schedule",
+    "Commercial Currency & Payment Model"
+  ],
+  "discovery_dimensions": [
+    {
+      "key": "client_program",
+      "label": "Client & Program Metadata",
+      "required_fields": ["client_name", "location", "program_name", "engagement_model", "currency"]
+    },
+    {
+      "key": "technical_scope",
+      "label": "Technical Scope & KPIs",
+      "required_fields": ["core_scope", "performance_kpi", "capacity_throughput", "operating_environment"]
+    },
+    {
+      "key": "tooling_controls",
+      "label": "Equipment, Systems & Controls",
+      "required_fields": ["primary_systems_oem", "controls_software_stack", "integration_interfaces"]
+    },
+    {
+      "key": "quality_standards",
+      "label": "Standards, Safety & QA",
+      "required_fields": ["applicable_standards", "safety_compliance", "acceptance_testing"]
+    },
+    {
+      "key": "schedule_site",
+      "label": "Schedule & Site Readiness",
+      "required_fields": ["target_sop_date", "site_constraints", "utility_prerequisites"]
+    },
+    {
+      "key": "commercial_risk",
+      "label": "Commercial, Assumptions & Exclusions",
+      "required_fields": ["payment_milestones", "warranty_terms", "incoterms", "exclusions"]
+    }
+  ],
+  "standard_assumptions": [
+    "Client will furnish accurate baseline engineering data, site conditions, and single-point technical sign-off contacts.",
+    "All statutory permits, incoming utilities, and free-issue client materials are available on schedule."
+  ],
+  "standard_exclusions": [
+    "Civil works, primary utility infrastructure outside battery limits, and client internal IT/ERP licensing.",
+    "Scope modifications requested post Design Freeze (governed under formal Change Request procedure)."
+  ],
+  "integrity_rules": [
+    "Zero Hallucination: never invent certifications, performance guarantees, or unverified pricing.",
+    "Tag all missing mandatory specs as [CLARIFICATION REQUIRED] in both the Compliance Matrix and Gap Heatmap.",
+    "Always include Assumptions, Exclusions, Change Request (CR) Governance, and Order of Precedence."
+  ]
+}

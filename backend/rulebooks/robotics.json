@@ -1,0 +1,88 @@
+{
+  "industry_id": "robotics",
+  "display_name": "Robotics, Automation & Cell Engineering",
+  "description": "Turnkey industrial robotic cells for BIW spot/arc/laser welding, sealing & dispensing, machine tending, palletizing, vision-guided assembly, and OLP/virtual commissioning.",
+  "application_types": [
+    "BIW Spot Welding Cell",
+    "MIG / MAG / Laser Arc Welding Cell",
+    "Structural & Hemming Sealing / Dispensing",
+    "CNC Machine Tending & Material Handling",
+    "Autonomous / Robotic Palletizing & Depalletizing",
+    "Vision-Guided Assembly Cell",
+    "Offline Programming (OLP) & Virtual Commissioning"
+  ],
+  "technical_standards": [
+    "Robot OEMs: FANUC, KUKA, ABB, Yaskawa Motoman, Kawasaki",
+    "Payload, Reach & Wrist Torque Envelope Verification (min 15% safety margin)",
+    "Cycle Time & Takt Time Balance Chart (JPH target, OEE >= 85%, MTBF / MTTR)",
+    "Robot Dress Pack, Tip Dresser & Automatic Tool Changer Integration",
+    "Simulation & OLP Tools: DELMIA V5, Siemens Process Simulate, ABB RobotStudio, Visual Components",
+    "Reachability, Collision & Singularity Studies prior to Design Freeze",
+    "PLC/HMI & Fieldbus: Siemens TIA Portal (PROFINET/PROFIsafe), Rockwell Studio 5000 (EtherNet/IP CIP Safety), Mitsubishi MELSEC (CC-Link IE)",
+    "Functional Safety: ISO 10218-1/2, ISO/TS 15066 (collaborative), ISO 13849-1 PL d / PL e",
+    "Safety Hardware: Perimeter Fencing, Light Curtains, Area Laser Scanners, SafeZone / DCS",
+    "Validation Phases: FAT (Factory Acceptance Test), SAT (Site Acceptance Test), Cold & Hot Commissioning, Dry-Run & Continuous Production Run-off"
+  ],
+  "mandatory_deliverables": [
+    "3D Cell Layout, Reachability & Cycle Time Simulation Report",
+    "Electrical, Pneumatic & Safety Circuit Schematics (EPLAN / AutoCAD Electrical)",
+    "PLC / HMI / Robot OLP Source Code & Backup Archives",
+    "Risk Assessment Matrix per ISO 12100 & SISTEMA Safety Verification Report",
+    "FAT / SAT Protocol, Operator & Maintenance Manuals, and Spare Parts List"
+  ],
+  "minimum_viable_fields": [
+    "Client Name & Plant Location",
+    "Application Process & Target Throughput (JPH / Cycle Time)",
+    "Preferred Robot OEM & PLC / Fieldbus Standard",
+    "Safety Standard (ISO 10218-2 / PL d or PL e) & Site Constraints (Brownfield/Greenfield)",
+    "Target SOP / Commissioning Date",
+    "Commercial Currency & Engagement Scope"
+  ],
+  "discovery_dimensions": [
+    {
+      "key": "client_program",
+      "label": "Client & Program Metadata",
+      "required_fields": ["client_name", "plant_location", "program_platform", "engagement_model", "currency"]
+    },
+    {
+      "key": "technical_scope",
+      "label": "Process & Performance Targets",
+      "required_fields": ["application_process", "target_jph_cycle_time", "oee_target", "shift_pattern", "part_variants"]
+    },
+    {
+      "key": "tooling_controls",
+      "label": "Robotics, Tooling & PLC/HMI",
+      "required_fields": ["robot_oem_model", "plc_hmi_fieldbus", "olp_simulation_tool", "eoat_weld_process_kit"]
+    },
+    {
+      "key": "quality_standards",
+      "label": "Functional Safety & Quality",
+      "required_fields": ["safety_pl_level", "iso_10218_15066", "fat_sat_protocol", "quality_validation"]
+    },
+    {
+      "key": "schedule_site",
+      "label": "Schedule, Layout & Utilities",
+      "required_fields": ["sop_date", "footprint_constraints", "brownfield_greenfield", "utility_drops"]
+    },
+    {
+      "key": "commercial_risk",
+      "label": "Commercial, Assumptions & Exclusions",
+      "required_fields": ["payment_milestones", "warranty_terms", "incoterms", "free_issue_parts"]
+    }
+  ],
+  "standard_assumptions": [
+    "Customer provides stabilized incoming part quality within agreed GD&T tolerances and sufficient free-issue parts for FAT and SAT run-offs.",
+    "Plant power (400/480V 3-phase), compressed air (6 bar), cooling water, and Ethernet/MES drops are brought to within 1 meter of the main control cabinet.",
+    "Unobstructed floor slab meeting robot dynamic load capacity is ready prior to mechanical installation."
+  ],
+  "standard_exclusions": [
+    "Civil foundation reinforcement, trenching, structural building steelwork, and upstream/downstream plant conveyor modifications outside cell boundary.",
+    "Main utility drops to cell disconnect panel, plant MES/ERP license fees, and customer production operator staffing.",
+    "Robot OEM or third-party process equipment delays when supplied as customer free-issue items."
+  ],
+  "integrity_rules": [
+    "Never guarantee JPH, OEE, or cycle time figures without stating input part assumptions and simulation validation.",
+    "Never claim unverified TISAX/ISO/IATF certifications; tag missing inputs as [CLARIFICATION REQUIRED].",
+    "Always include Change Request (CR) Governance and Order of Precedence clauses."
+  ]
+}

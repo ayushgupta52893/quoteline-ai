@@ -1,0 +1,90 @@
+{
+  "industry_id": "tool_design",
+  "display_name": "Tool Design & Manufacturing Tooling",
+  "description": "Automotive BIW welding geo-fixtures, respot fixtures, CMM/checking gauges, EOAT grippers, progressive/transfer stamping dies, machining jigs, and precision molds.",
+  "tooling_types": [
+    "BIW Welding Geo-Fixtures",
+    "BIW Respot Fixtures",
+    "Checking Fixtures & CMM Holding Fixtures",
+    "End-of-Arm Tooling (EOAT / Grippers)",
+    "Stamping Progressive & Transfer Dies",
+    "Precision Machining Jigs",
+    "Injection & Compression Molds"
+  ],
+  "technical_standards": [
+    "RPS (Reference Point System) & 3-2-1 Datum Schemes",
+    "GD&T per ASME Y14.5 / ISO 1101",
+    "NAAMS Standard Components (locating pins, NC blocks, shims, L-blocks, risers, clamps)",
+    "Destaco / Tünkers / SMC Pneumatic & Power Clamps",
+    "Pin-in-Hole & Pin-in-Slot Tolerances (typically +/- 0.05 mm on datum pins)",
+    "Poka-Yoke Part Presence Sensing (inductive / optical proximity sensors)",
+    "Ergonomics (loading height 850-1050 mm, clear reach envelope, zero pinch hazard)",
+    "MSA / Gage R&R <= 10% for Checking Fixtures",
+    "CMM Certification Report with 3D nominal-to-actual deviation mapping",
+    "Heat Treatment & Hardening Specs (D2 / H13 / EN31, 58-62 HRC wear surfaces)",
+    "Surface Coatings (Black Oxide, TiN, Hard Chrome)",
+    "Recommended 2-Year Spare Parts & Wear-Part List"
+  ],
+  "mandatory_deliverables": [
+    "3D CAD Concept & Final Design (CATIA V5 / Siemens NX / SolidWorks)",
+    "2D Manufacturing Drawings with Full Ballooned BOM",
+    "Weld / Clamp Sequence Chart & Datum Layout",
+    "Pneumatic & Electrical Schematics (ISO 1219 / IEC 60617)",
+    "Buy-Off Checklist (Design Freeze, CMM Certification, Dry-Run, Repeatability Trial)"
+  ],
+  "minimum_viable_fields": [
+    "Client Name & Plant Location",
+    "Tooling Type & Part Family / Material",
+    "Datum / RPS & GD&T Requirement",
+    "CAD Format & Clamp/Component Standard (e.g., NAAMS / Destaco)",
+    "Target Delivery / SOP Timeline",
+    "Commercial Currency & Engagement Scope (Design Only vs. Design & Build)"
+  ],
+  "discovery_dimensions": [
+    {
+      "key": "client_program",
+      "label": "Client & Program Metadata",
+      "required_fields": ["client_name", "plant_location", "program_platform", "engagement_model", "currency"]
+    },
+    {
+      "key": "technical_scope",
+      "label": "Technical Scope & Part Specs",
+      "required_fields": ["tooling_type", "part_material_thickness", "annual_volume_jph", "cycle_ergonomics"]
+    },
+    {
+      "key": "tooling_controls",
+      "label": "Tooling Standards & Sensing",
+      "required_fields": ["cad_platform", "naams_clamp_oem", "datum_rps_scheme", "poka_yoke_sensors"]
+    },
+    {
+      "key": "quality_standards",
+      "label": "Quality, GD&T & Validation",
+      "required_fields": ["gdt_standard", "gage_rr_target", "cmm_certification", "heat_treatment_coatings"]
+    },
+    {
+      "key": "schedule_site",
+      "label": "Schedule & Buy-Off",
+      "required_fields": ["design_freeze_date", "fat_sat_buyoff_criteria", "sop_delivery_date"]
+    },
+    {
+      "key": "commercial_risk",
+      "label": "Commercial, Assumptions & Exclusions",
+      "required_fields": ["payment_milestones", "warranty_terms", "incoterms", "free_issue_parts"]
+    }
+  ],
+  "standard_assumptions": [
+    "Customer will supply latest frozen 3D math data (STEP/IGES/CATPart) with finalized RPS datum table and GD&T prior to Design Freeze.",
+    "Customer will provide free-issue production-intent stamped/molded tryout panels for CMM buy-off and repeatability trials.",
+    "Pneumatic air supply (6 bar dry, filtered) and 24V DC control interface drops are available at customer tryout station."
+  ],
+  "standard_exclusions": [
+    "Civil foundation modifications, floor anchoring anchors outside fixture baseplate, and plant utility main drops.",
+    "Customer free-issue trial panels, weld gun/robot dress packs (unless explicitly included in BOM), and third-party statutory inspections.",
+    "Design rework resulting from engineering change notices (ECNs) issued after formal Design Freeze sign-off (handled via Change Request)."
+  ],
+  "integrity_rules": [
+    "Never fabricate ISO, IATF 16949, MSA Gage R&R percentages, or unverified pricing.",
+    "Tag any missing specification as [CLARIFICATION REQUIRED] and mirror it in the Compliance Matrix and Gap Heatmap.",
+    "Always include Change Request (CR) Governance and Order of Precedence clauses."
+  ]
+}

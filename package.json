@@ -1,0 +1,12 @@
+{
+  "name": "quoteline-ai-workspace",
+  "private": true,
+  "scripts": {
+    "dev:api": "cd backend && uvicorn main:app --reload --reload-include \"*.py\" --reload-include \"*.env\" --port 8000 --env-file .env",
+    "dev:web": "npm --prefix frontend run dev",
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm run dev:api\" \"npm run dev:web\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
