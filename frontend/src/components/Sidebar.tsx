@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Brain,
   Check,
@@ -9,11 +9,14 @@ import {
   Search,
   Sparkles,
   Trash2,
+  X,
 } from "lucide-react";
 import { ThreadSummary } from "@/types/proposal";
 
 interface SidebarProps {
   open: boolean;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
   threads: ThreadSummary[];
   activeThreadId: string | null;
   onNewChat: () => void;
@@ -26,6 +29,8 @@ interface SidebarProps {
 
 export default function Sidebar({
   open,
+  mobileOpen = false,
+  onCloseMobile,
   threads,
   activeThreadId,
   onNewChat,
@@ -39,7 +44,16 @@ export default function Sidebar({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState("");
 
-  if (!open) return null;
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onCloseMobile?.();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen, onCloseMobile]);
 
   const filtered = threads.filter((t) => {
     if (!searchQuery.trim()) return true;
@@ -50,25 +64,40 @@ export default function Sidebar({
     );
   });
 
-  return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-slate-200 bg-slate-50/90 dark:border-slate-800 dark:bg-slate-900/90">
+  const renderContent = (isDrawer: boolean) => (
+    <>
+      {isDrawer && (
+        <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2.5 dark:border-slate-800">
+          <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+            Saved Bid Threads
+          </span>
+          <button
+            onClick={() => onCloseMobile?.()}
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800"
+            aria-label="Close sidebar drawer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
       <div className="p-3">
         <button
           onClick={onNewChat}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+          className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
         >
           <MessageSquarePlus className="h-4 w-4" />
           New Proposal Chat
         </button>
 
         <div className="relative mt-2.5">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+          <Search className="pointer-events-none absolute left-2.5 top-3 h-3.5 w-3.5 text-slate-400 sm:top-2.5" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search saved bids..."
-            className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-2.5 text-xs outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-950"
+            className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-8 pr-2.5 text-base outline-none focus:border-blue-500 sm:py-1.5 sm:text-xs dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
       </div>
@@ -106,14 +135,14 @@ export default function Sidebar({
                         }
                       }}
                       autoFocus
-                      className="w-full rounded border border-blue-400 bg-white px-1.5 py-0.5 text-xs outline-none dark:bg-slate-950"
+                      className="w-full rounded border border-blue-400 bg-white px-1.5 py-1 text-base outline-none sm:py-0.5 sm:text-xs dark:bg-slate-950"
                     />
                     <button
                       onClick={() => {
                         if (editTitle.trim()) onRenameThread(t.id, editTitle.trim());
                         setEditingId(null);
                       }}
-                      className="rounded p-1 text-emerald-600 hover:bg-emerald-50"
+                      className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50"
                     >
                       <Check className="h-3.5 w-3.5" />
                     </button>
@@ -122,7 +151,7 @@ export default function Sidebar({
                   <div className="flex items-start justify-between gap-1">
                     <button
                       onClick={() => onSelectThread(t.id)}
-                      className="min-w-0 flex-1 text-left"
+                      className="min-w-0 flex-1 py-0.5 text-left"
                     >
                       <div className="truncate text-xs font-medium text-slate-800 dark:text-slate-100">
                         {t.title}
@@ -134,23 +163,23 @@ export default function Sidebar({
                         {t.client_name && <span className="truncate">{t.client_name}</span>}
                       </div>
                     </button>
-                    <div className="flex shrink-0 items-center opacity-0 transition group-hover:opacity-100">
+                    <div className="flex shrink-0 items-center opacity-100 transition lg:opacity-0 lg:group-hover:opacity-100">
                       <button
                         onClick={() => {
                           setEditingId(t.id);
                           setEditTitle(t.title);
                         }}
-                        className="rounded p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                        className="rounded p-1.5 text-slate-400 hover:text-slate-700 lg:p-1 dark:hover:text-slate-200"
                         title="Rename"
                       >
-                        <Edit3 className="h-3 w-3" />
+                        <Edit3 className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
                       </button>
                       <button
                         onClick={() => onDeleteThread(t.id)}
-                        className="rounded p-1 text-slate-400 hover:text-red-600"
+                        className="rounded p-1.5 text-slate-400 hover:text-red-600 lg:p-1"
                         title="Delete"
                       >
-                        <Trash2 className="h-3 w-3" />
+                        <Trash2 className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
                       </button>
                     </div>
                   </div>
@@ -165,7 +194,7 @@ export default function Sidebar({
       <div className="border-t border-slate-200 p-3 dark:border-slate-800">
         <button
           onClick={onOpenMemoryDrawer}
-          className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-medium text-slate-700 shadow-xs transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="flex min-h-[40px] w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-medium text-slate-700 shadow-xs transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           <span className="flex items-center gap-2">
             <Brain className="h-4 w-4 text-purple-600 dark:text-purple-400" />
@@ -177,6 +206,31 @@ export default function Sidebar({
           </span>
         </button>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Inline Sidebar (lg+) */}
+      {open && (
+        <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-slate-200 bg-slate-50/90 lg:flex dark:border-slate-800 dark:bg-slate-900/90">
+          {renderContent(false)}
+        </aside>
+      )}
+
+      {/* Mobile & Tablet Slide-Over Drawer (< lg) */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs transition-opacity"
+            onClick={() => onCloseMobile?.()}
+            aria-hidden="true"
+          />
+          <aside className="fixed inset-y-0 left-0 z-50 flex w-[85vw] max-w-72 flex-col border-r border-slate-200 bg-slate-50 pb-[env(safe-area-inset-bottom)] shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            {renderContent(true)}
+          </aside>
+        </div>
+      )}
+    </>
   );
 }

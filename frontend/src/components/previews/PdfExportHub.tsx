@@ -94,9 +94,9 @@ export default function PdfExportHub({
   };
 
   return (
-    <div className="space-y-5 bg-slate-200/70 p-4 sm:p-6 dark:bg-slate-950">
+    <div className="space-y-4 bg-slate-200/70 p-3 sm:space-y-5 sm:p-6 dark:bg-slate-950">
       {/* Export Action Bar + Confidentiality Watermark Toggle */}
-      <div className="mx-auto max-w-[794px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="mx-auto max-w-[794px] rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -130,7 +130,7 @@ export default function PdfExportHub({
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
           {(
             [
               ["docx", "Word (.docx)", FileText, "bg-blue-600 hover:bg-blue-700"],
@@ -143,7 +143,7 @@ export default function PdfExportHub({
               key={fmt}
               disabled={busyFmt !== null}
               onClick={() => void triggerDownload(fmt)}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-white shadow-xs transition disabled:opacity-50 ${cls}`}
+              className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-white shadow-xs transition disabled:opacity-50 ${cls}`}
             >
               {busyFmt === fmt ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Icon className="h-3.5 w-3.5" />}
               {label}
@@ -152,7 +152,7 @@ export default function PdfExportHub({
 
           <button
             onClick={copyMarkdown}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="col-span-2 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 sm:col-span-1 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             {copiedMd ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
             {copiedMd ? "Copied!" : "Copy Markdown"}
@@ -162,7 +162,7 @@ export default function PdfExportHub({
 
       {/* Print-Accurate PDF Preview Sheet */}
       <div
-        className={`relative mx-auto max-w-[794px] overflow-hidden rounded-xl border bg-white p-10 text-slate-900 shadow-lg transition-all duration-500 ${
+        className={`relative mx-auto max-w-[794px] overflow-hidden rounded-xl border bg-white p-4 text-slate-900 shadow-lg transition-all duration-500 sm:p-8 lg:p-10 ${
           recentlyUpdated ? "border-rose-400 ring-2 ring-rose-300/60" : "border-slate-300"
         }`}
       >
@@ -253,7 +253,7 @@ export default function PdfExportHub({
           {/* Sign-Off Block */}
           <div className="mt-8 border-t border-slate-300 pt-5">
             <div className="text-xs font-bold text-slate-900">Commercial Sign-Off & Authorization</div>
-            <div className="mt-3 grid grid-cols-2 gap-4 text-[11px]">
+            <div className="mt-3 grid grid-cols-1 gap-3 text-[11px] sm:grid-cols-2 sm:gap-4">
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                 <div className="font-semibold">For {proposal.identity.sender_company}</div>
                 <div className="mt-6 border-t border-slate-300 pt-1 text-slate-500">Signature / Name / Date</div>

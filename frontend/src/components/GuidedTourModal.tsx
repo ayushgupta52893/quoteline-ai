@@ -95,9 +95,9 @@ export default function GuidedTourModal({ open, mode, onChangeMode, onClose }: G
   const current = steps[safeIdx];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-xs sm:p-4">
+      <div className="max-h-[90dvh] w-[95vw] max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-full dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3.5 sm:px-5 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Compass className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             <span className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -131,14 +131,15 @@ export default function GuidedTourModal({ open, mode, onChangeMode, onClose }: G
             </div>
             <button
               onClick={onClose}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 sm:min-h-0 sm:min-w-0 dark:hover:bg-slate-800"
+              aria-label="Close tour"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
             <Sparkles className="h-3 w-3" />
             {current.subtitle}
@@ -152,7 +153,7 @@ export default function GuidedTourModal({ open, mode, onChangeMode, onClose }: G
             {current.highlight}
           </div>
 
-          <div className="mt-5 flex items-center justify-between">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-1.5">
               {steps.map((_, i) => (
                 <button
@@ -164,17 +165,17 @@ export default function GuidedTourModal({ open, mode, onChangeMode, onClose }: G
                 />
               ))}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={onClose}
-                className="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 Skip & Start
               </button>
               {safeIdx > 0 && (
                 <button
                   onClick={() => setIdx(safeIdx - 1)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Back
@@ -183,7 +184,7 @@ export default function GuidedTourModal({ open, mode, onChangeMode, onClose }: G
               {safeIdx < steps.length - 1 ? (
                 <button
                   onClick={() => setIdx(safeIdx + 1)}
-                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
                 >
                   Next
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -191,7 +192,7 @@ export default function GuidedTourModal({ open, mode, onChangeMode, onClose }: G
               ) : (
                 <button
                   onClick={onClose}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Start Building

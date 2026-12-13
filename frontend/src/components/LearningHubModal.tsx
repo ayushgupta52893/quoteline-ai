@@ -109,11 +109,11 @@ export default function LearningHubModal({
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <div className="mt-3 flex flex-wrap items-center gap-2">
                   <button
                     disabled={isBusy}
                     onClick={() => void onResearchIndustry(item)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-purple-200 bg-purple-50 px-2.5 py-1 text-[11px] font-semibold text-purple-700 hover:bg-purple-100 disabled:opacity-50 dark:border-purple-800 dark:bg-purple-950/50 dark:text-purple-300"
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-purple-200 bg-purple-50 px-3 py-1.5 text-[11px] font-semibold text-purple-700 hover:bg-purple-100 disabled:opacity-50 sm:min-h-0 sm:px-2.5 sm:py-1 dark:border-purple-800 dark:bg-purple-950/50 dark:text-purple-300"
                   >
                     {isBusy ? (
                       <Loader2 className="h-3 w-3 animate-spin" />
@@ -127,7 +127,7 @@ export default function LearningHubModal({
 
                   <button
                     onClick={() => onStartPlaybookProposal(item)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-slate-800 sm:min-h-0 sm:px-2.5 sm:py-1 dark:bg-blue-600 dark:hover:bg-blue-700"
                   >
                     <Play className="h-3 w-3" />
                     Start Proposal
@@ -136,7 +136,7 @@ export default function LearningHubModal({
                   {item.researched && (
                     <button
                       onClick={() => setExpandedSlug(isExpanded ? null : item.slug)}
-                      className="ml-auto text-[11px] font-medium text-blue-600 hover:underline dark:text-blue-400"
+                      className="ml-auto min-h-[36px] text-[11px] font-medium text-blue-600 hover:underline dark:text-blue-400"
                     >
                       {isExpanded ? "Hide Playbook" : `Standards (${item.standards.length})`}
                     </button>
@@ -187,32 +187,33 @@ export default function LearningHubModal({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
-      <div className="flex h-full w-full max-w-3xl flex-col border-l border-slate-200 bg-slate-50 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex h-dvh max-h-[100dvh] w-[95vw] max-w-3xl flex-col overflow-hidden border-l border-slate-200 bg-slate-50 pb-[env(safe-area-inset-bottom)] shadow-2xl sm:w-full dark:border-slate-800 dark:bg-slate-900">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-950">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-600 text-white">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-5 sm:py-4 dark:border-slate-800 dark:bg-slate-950">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white">
               <Brain className="h-4 w-4" />
             </div>
-            <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-bold text-slate-900 dark:text-white">
                 AI Self-Learning Hub
               </h2>
-              <p className="text-[11px] text-slate-500">
+              <p className="truncate text-[11px] text-slate-500">
                 Web-grounded LTTS & L&T Playbooks • Standards RAG Ingestion • Edit Feedback Rules
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+            className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 sm:min-h-0 sm:min-w-0 dark:hover:bg-slate-800"
+            aria-label="Close Learning Hub"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* 3 Tabs */}
-        <div className="flex gap-1 border-b border-slate-200 bg-white px-5 py-2 dark:border-slate-800 dark:bg-slate-950">
+        <div className="no-scrollbar flex gap-1 overflow-x-auto whitespace-nowrap border-b border-slate-200 bg-white px-3 py-2 sm:px-5 dark:border-slate-800 dark:bg-slate-950">
           {(
             [
               ["playbooks", `LTTS & L&T Playbooks (${catalog.filter((c) => c.researched).length}/${catalog.length})`, Globe],
@@ -223,7 +224,7 @@ export default function LearningHubModal({
             <button
               key={id}
               onClick={() => setTab(id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
                 tab === id
                   ? "bg-purple-600 text-white shadow-xs"
                   : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -236,7 +237,7 @@ export default function LearningHubModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-5">
           {tab === "playbooks" && (
             <div className="space-y-6">
               {renderGroup("LTTS Engineering Verticals", lttsItems)}
@@ -265,7 +266,7 @@ export default function LearningHubModal({
                     <select
                       value={selectedIndustrySlug}
                       onChange={(e) => setSelectedIndustrySlug(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-base outline-none sm:py-1.5 sm:text-xs dark:border-slate-700 dark:bg-slate-900"
                     >
                       <option value="general">General (All Industries)</option>
                       <option value="robotics">Robotics</option>
@@ -285,7 +286,7 @@ export default function LearningHubModal({
                     <select
                       value={docCategory}
                       onChange={(e) => setDocCategory(e.target.value as typeof docCategory)}
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-base outline-none sm:py-1.5 sm:text-xs dark:border-slate-700 dark:bg-slate-900"
                     >
                       <option value="standard">Standard</option>
                       <option value="whitepaper">Whitepaper</option>
@@ -300,7 +301,7 @@ export default function LearningHubModal({
                     <select
                       value={docScope}
                       onChange={(e) => setDocScope(e.target.value as typeof docScope)}
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-base outline-none sm:py-1.5 sm:text-xs dark:border-slate-700 dark:bg-slate-900"
                     >
                       <option value="global_public">Global Public Knowledge</option>
                       <option value="thread_only">Thread / Vertical Specific</option>
@@ -339,7 +340,7 @@ export default function LearningHubModal({
                       </p>
                       <button
                         onClick={() => fileInputRef.current?.click()}
-                        className="mt-3 rounded-lg bg-purple-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-purple-700"
+                        className="mt-3 min-h-[40px] rounded-lg bg-purple-600 px-4 py-2 text-xs font-semibold text-white hover:bg-purple-700"
                       >
                         Browse File
                       </button>
@@ -369,45 +370,47 @@ export default function LearningHubModal({
                     No reference documents indexed yet.
                   </p>
                 ) : (
-                  <table className="w-full border-collapse text-xs">
-                    <thead>
-                      <tr className="bg-slate-50 text-left text-[10px] font-semibold uppercase text-slate-500 dark:bg-slate-900">
-                        <th className="px-3 py-2">Document</th>
-                        <th className="px-3 py-2">Industry</th>
-                        <th className="px-3 py-2">Category</th>
-                        <th className="px-3 py-2 text-right">Chunks</th>
-                        <th className="px-3 py-2" />
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {documents.map((d) => (
-                        <tr key={d.id} className="border-t border-slate-100 dark:border-slate-800">
-                          <td className="px-3 py-2 font-medium text-slate-800 dark:text-slate-100">
-                            <span className="inline-flex items-center gap-1.5">
-                              <FileText className="h-3.5 w-3.5 text-purple-600" />
-                              {d.filename}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2 text-slate-500">{d.industry_slug}</td>
-                          <td className="px-3 py-2">
-                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium dark:bg-slate-800">
-                              {d.doc_category}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2 text-right font-mono font-semibold">{d.chunk_count}</td>
-                          <td className="px-3 py-2 text-right">
-                            <button
-                              onClick={() => void onDeleteDocument(d.id)}
-                              className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950"
-                              title="Delete indexed document"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </td>
+                  <div className="w-full overflow-x-auto">
+                    <table className="w-full min-w-[500px] border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-slate-50 text-left text-[10px] font-semibold uppercase text-slate-500 dark:bg-slate-900">
+                          <th className="px-3 py-2">Document</th>
+                          <th className="px-3 py-2">Industry</th>
+                          <th className="px-3 py-2">Category</th>
+                          <th className="px-3 py-2 text-right">Chunks</th>
+                          <th className="px-3 py-2" />
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {documents.map((d) => (
+                          <tr key={d.id} className="border-t border-slate-100 dark:border-slate-800">
+                            <td className="px-3 py-2 font-medium text-slate-800 dark:text-slate-100">
+                              <span className="inline-flex items-center gap-1.5">
+                                <FileText className="h-3.5 w-3.5 text-purple-600" />
+                                {d.filename}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2 text-slate-500">{d.industry_slug}</td>
+                            <td className="px-3 py-2">
+                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium dark:bg-slate-800">
+                                {d.doc_category}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2 text-right font-mono font-semibold">{d.chunk_count}</td>
+                            <td className="px-3 py-2 text-right">
+                              <button
+                                onClick={() => void onDeleteDocument(d.id)}
+                                className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950"
+                                title="Delete indexed document"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </div>
             </div>

@@ -143,8 +143,8 @@ export default function ChatPane({
       }`}
     >
       {/* Pane Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 bg-white/75 px-4 py-2.5 backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/75">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 bg-white/75 px-3 py-2 backdrop-blur-xl sm:px-4 sm:py-2.5 dark:border-slate-800/70 dark:bg-slate-950/75">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
             Conversational Engineering Copilot
           </span>
@@ -162,7 +162,7 @@ export default function ChatPane({
         <button
           disabled={isSending}
           onClick={() => onSendMessage("Draft the full multi-format proposal now using all gathered inputs and tag missing specs as [CLARIFICATION REQUIRED].", { forceDraft: true })}
-          className="glass-pill-btn inline-flex items-center gap-1.5 rounded-xl bg-blue-600/95 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ring-1 ring-blue-500/30 hover:bg-blue-700 disabled:opacity-50"
+          className="glass-pill-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-blue-600/95 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ring-1 ring-blue-500/30 hover:bg-blue-700 disabled:opacity-50"
         >
           <Rocket className="h-3 w-3" />
           Draft Proposal Now
@@ -171,22 +171,22 @@ export default function ChatPane({
 
       {/* Explicit Backend / API Error Banner with Retry */}
       {chatError && (
-        <div className="flex items-center justify-between gap-3 border-b border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-900 dark:border-rose-900 dark:bg-rose-950/70 dark:text-rose-100">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-900 sm:flex-nowrap sm:gap-3 sm:px-4 dark:border-rose-900 dark:bg-rose-950/70 dark:text-rose-100">
+          <div className="flex min-w-0 items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
-            <span className="font-medium">{chatError}</span>
+            <span className="break-words font-medium">{chatError}</span>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               onClick={onRetryError}
-              className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-rose-700"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-rose-700"
             >
               <RefreshCw className="h-3 w-3" />
               Retry
             </button>
             <button
               onClick={onDismissError}
-              className="rounded-lg px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100 dark:text-rose-300 dark:hover:bg-rose-900/50"
+              className="min-h-[36px] rounded-lg px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100 dark:text-rose-300 dark:hover:bg-rose-900/50"
             >
               Dismiss
             </button>
@@ -195,7 +195,7 @@ export default function ChatPane({
       )}
 
       {/* Chat Stream */}
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+      <div className="flex-1 space-y-4 overflow-y-auto px-3 py-3 sm:px-4 sm:py-4">
         {messages.length <= 1 && (
           <div className="rounded-2xl border border-slate-200/80 bg-white/65 p-3.5 shadow-xs backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/60">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -331,7 +331,7 @@ export default function ChatPane({
           return (
             <div key={msg.id} className={`group flex flex-col ${isUser ? "items-end" : "items-start"}`}>
               <div
-                className={`max-w-[92%] rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-2xs ${
+                className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-2xs sm:max-w-[85%] sm:px-4 sm:py-3 lg:max-w-[78%] ${
                   isUser
                     ? "bg-slate-900 text-white dark:bg-blue-600"
                     : "border border-slate-200 bg-slate-50/70 text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
@@ -343,7 +343,7 @@ export default function ChatPane({
                       value={editingText}
                       onChange={(e) => setEditingText(e.target.value)}
                       rows={3}
-                      className="w-full min-w-[260px] rounded-lg border border-slate-400 bg-white p-2 text-xs text-slate-900 outline-none"
+                      className="w-full min-w-0 rounded-lg border border-slate-400 bg-white p-2 text-base text-slate-900 outline-none sm:text-xs"
                     />
                     <div className="flex justify-end gap-1.5">
                       <button
@@ -481,7 +481,7 @@ export default function ChatPane({
               </div>
 
               {/* Hover Message Actions */}
-              <div className="mt-1 flex items-center gap-1 px-1 opacity-0 transition group-hover:opacity-100">
+              <div className="mt-1 flex items-center gap-1 px-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(msg.content);
@@ -536,9 +536,9 @@ export default function ChatPane({
       </div>
 
       {/* Composer */}
-      <div className="relative border-t border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
+      <div className="relative border-t border-slate-200 bg-white px-3 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-950">
         {showSlashMenu && filteredSlash.length > 0 && (
-          <div className="absolute bottom-full left-3 right-3 mb-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+          <div className="absolute bottom-full left-3 right-3 mb-2 max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
             <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               Power Commands
             </div>
@@ -549,7 +549,7 @@ export default function ChatPane({
                   setInput("");
                   onSlashCommand(item.cmd);
                 }}
-                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="flex min-h-[38px] w-full flex-col items-start justify-between gap-0.5 rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-slate-100 sm:flex-row sm:items-center dark:hover:bg-slate-800"
               >
                 <span className="font-semibold text-blue-600 dark:text-blue-400">{item.cmd}</span>
                 <span className="text-[11px] text-slate-500">{item.desc}</span>
@@ -559,14 +559,14 @@ export default function ChatPane({
         )}
 
         {uploadedRfqName && (
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-medium text-blue-700 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
-            <FileText className="h-3.5 w-3.5" />
-            RFQ Context Active: {uploadedRfqName}
+          <div className="mb-2 inline-flex max-w-full items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-medium text-blue-700 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
+            <FileText className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">RFQ Context Active: {uploadedRfqName}</span>
           </div>
         )}
 
         {messages.length > 0 && (
-          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+          <div className="no-scrollbar mb-2 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap sm:flex-wrap">
             {(
               [
                 ["word", "Preview Word Document (.docx)"],
@@ -579,7 +579,7 @@ export default function ChatPane({
                 key={tabId}
                 disabled={isSending}
                 onClick={() => onPreviewFormat(tabId, label)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[10.5px] font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                className="shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10.5px] font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
               >
                 {label}
               </button>
@@ -590,7 +590,7 @@ export default function ChatPane({
         <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-2 focus-within:border-blue-500 focus-within:bg-white dark:border-slate-800 dark:bg-slate-900 dark:focus-within:bg-slate-900">
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="rounded-xl p-2 text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl p-2 text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 sm:min-h-0 sm:min-w-0 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             title="Upload RFQ (.pdf, .xlsx, .docx, .txt, .md)"
           >
             <Paperclip className="h-4 w-4" />
@@ -617,12 +617,12 @@ export default function ChatPane({
             }}
             rows={2}
             placeholder="Describe requirements, edit sections/slides, or type / for commands..."
-            className="max-h-36 flex-1 resize-none bg-transparent py-1.5 text-xs text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+            className="max-h-36 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-base text-slate-900 outline-none placeholder:text-slate-400 sm:text-sm dark:text-white"
           />
           <button
             disabled={isSending || !input.trim()}
             onClick={handleSubmit}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white transition hover:bg-slate-800 disabled:opacity-40 dark:bg-blue-600 dark:hover:bg-blue-700"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white transition hover:bg-slate-800 disabled:opacity-40 sm:h-8 sm:w-8 dark:bg-blue-600 dark:hover:bg-blue-700"
             aria-label="Send message"
           >
             <ArrowUp className="h-4 w-4" />

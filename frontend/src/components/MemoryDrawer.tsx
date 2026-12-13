@@ -66,9 +66,9 @@ export default function MemoryDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-xs">
-      <div className="flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+    <div className="fixed inset-0 z-50 flex items-center justify-end bg-slate-950/40 backdrop-blur-xs">
+      <div className="flex h-dvh max-h-[100dvh] w-[95vw] max-w-md flex-col overflow-y-auto border-l border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:w-full dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Brain className="h-4 w-4 text-purple-600 dark:text-purple-400" />
             <div>
@@ -80,18 +80,22 @@ export default function MemoryDrawer({
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button
+            onClick={onClose}
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg p-1 text-slate-400 hover:bg-slate-100 sm:min-h-0 sm:min-w-0 dark:hover:bg-slate-800"
+            aria-label="Close memory drawer"
+          >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Add New Rule Form */}
-        <div className="border-b border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-          <div className="flex gap-2">
+        <div className="border-b border-slate-200 bg-slate-50/70 p-3.5 sm:p-4 dark:border-slate-800 dark:bg-slate-950/50">
+          <div className="flex flex-wrap gap-2">
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as MemoryCategory)}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+              className="min-h-[40px] rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-base outline-none sm:min-h-0 sm:text-xs dark:border-slate-700 dark:bg-slate-900"
             >
               <option value="Client-Specific">Client-Specific</option>
               <option value="Industry Standard">Industry Standard</option>
@@ -102,7 +106,7 @@ export default function MemoryDrawer({
                 value={clientInput}
                 onChange={(e) => setClientInput(e.target.value)}
                 placeholder="Client name..."
-                className="flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+                className="min-w-[140px] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-base outline-none sm:text-xs dark:border-slate-700 dark:bg-slate-900"
               />
             )}
           </div>
@@ -114,12 +118,12 @@ export default function MemoryDrawer({
                 if (e.key === "Enter") void handleAdd();
               }}
               placeholder="e.g., Always default to FANUC R-2000iC robots and exclude civil foundations"
-              className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-purple-500 dark:border-slate-700 dark:bg-slate-900"
+              className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-base outline-none focus:border-purple-500 sm:text-xs dark:border-slate-700 dark:bg-slate-900"
             />
             <button
               disabled={busy || !ruleText.trim()}
               onClick={() => void handleAdd()}
-              className="inline-flex items-center gap-1 rounded-xl bg-purple-600 px-3 py-2 text-xs font-semibold text-white hover:bg-purple-700 disabled:opacity-50"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl bg-purple-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-purple-700 disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
               Add
@@ -184,7 +188,7 @@ export default function MemoryDrawer({
                             <input
                               value={editingText}
                               onChange={(e) => setEditingText(e.target.value)}
-                              className="flex-1 rounded-lg border border-purple-400 bg-white px-2 py-1 text-xs outline-none dark:bg-slate-900"
+                              className="flex-1 rounded-lg border border-purple-400 bg-white px-2 py-1 text-base outline-none sm:text-xs dark:bg-slate-900"
                             />
                             <button
                               onClick={async () => {

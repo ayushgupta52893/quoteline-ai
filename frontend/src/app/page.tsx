@@ -62,6 +62,8 @@ interface ToastItem {
 export default function QuoteLineWorkspacePage() {
   const [darkMode, setDarkMode] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [mobileView, setMobileView] = useState<"chat" | "studio">("chat");
   const [splitRatio, setSplitRatio] = useState(43);
   const draggingRef = useRef(false);
 
@@ -759,6 +761,7 @@ export default function QuoteLineWorkspacePage() {
       void handleSendMessage("Generate the complete multi-format proposal draft now.", { forceDraft: true });
     } else if (cmd === "/preview") {
       const targetTab = detectPreviewIntent(`preview ${arg}`) || "word";
+      setMobileView("studio");
       void handleSyncAndSwitchTab(targetTab, `Preview ${targetTab.toUpperCase()} document`);
     } else if (cmd === "/audit") {
       void handleSendMessage(
@@ -766,6 +769,7 @@ export default function QuoteLineWorkspacePage() {
       );
     } else if (cmd === "/export") {
       setStudioTab("pdf");
+      setMobileView("studio");
       pushToast("info", "Opened PDF & Export Hub.");
     } else if (cmd === "/remember") {
       if (arg) {
@@ -788,7 +792,7 @@ export default function QuoteLineWorkspacePage() {
   };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex h-dvh w-full flex-col overflow-hidden overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 2xl:mx-auto 2xl:max-w-[1920px] 2xl:shadow-2xl">
       <TopCommandBar
         industryMode={industryMode}
         customIndustryName={customIndustryName}
@@ -797,9 +801,18 @@ export default function QuoteLineWorkspacePage() {
         readinessScore={proposal.readiness_score}
         darkMode={darkMode}
         onToggleTheme={() => setDarkMode((d) => !d)}
-        onToggleSidebar={() => setSidebarOpen((s) => !s)}
+        onToggleSidebar={() => {
+          if (typeof window !== "undefined" && window.innerWidth < 1024) {
+            setMobileSidebarOpen((s) => !s);
+          } else {
+            setSidebarOpen((s) => !s);
+          }
+        }}
         onOpenWatermark={() => setWatermarkOpen(true)}
-        onOpenReadiness={() => setStudioTab("readiness")}
+        onOpenReadiness={() => {
+          setStudioTab("readiness");
+          setMobileView("studio");
+        }}
         onOpenLearningHub={() => setLearningHubOpen(true)}
         onReplaySplash={() => setSplashOpen(true)}
         onStartTour={(mode) => {
@@ -810,13 +823,56 @@ export default function QuoteLineWorkspacePage() {
         onImportBackup={(f) => void handleImportBackup(f)}
       />
 
+      {/* Sticky Mobile & Tablet View Switcher (< lg) */}
+      <div className="sticky top-0 z-20 flex items-center gap-1.5 border-b border-slate-200/80 bg-white/90 px-3 py-1.5 backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-slate-900/90">
+        <button
+          type="button"
+          onClick={() => setMobileView("chat")}
+          className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+            mobileView === "chat"
+              ? "bg-slate-900 text-white shadow-xs dark:bg-blue-600"
+              : "bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 dark:bg-slate-800/70 dark:text-slate-300"
+          }`}
+        >
+          Copilot Chat
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView("studio")}
+          className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+            mobileView === "studio"
+              ? "bg-slate-900 text-white shadow-xs dark:bg-blue-600"
+              : "bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 dark:bg-slate-800/70 dark:text-slate-300"
+          }`}
+        >
+          <span>Readiness &amp; Preview</span>
+          <span
+            className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+              mobileView === "studio"
+                ? "bg-white/20 text-white"
+                : "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+            }`}
+          >
+            {proposal.readiness_score}%
+          </span>
+        </button>
+      </div>
+
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <Sidebar
           open={sidebarOpen}
+          mobileOpen={mobileSidebarOpen}
+          onCloseMobile={() => setMobileSidebarOpen(false)}
           threads={threads}
           activeThreadId={activeThreadId}
-          onNewChat={handleNewChat}
-          onSelectThread={(id) => void handleSelectThread(id)}
+          onNewChat={() => {
+            setMobileSidebarOpen(false);
+            handleNewChat();
+          }}
+          onSelectThread={(id) => {
+            setMobileSidebarOpen(false);
+            void handleSelectThread(id);
+          }}
           onRenameThread={async (id, title) => {
             await saveThreadState(id, { title });
             await refreshThreads();
@@ -826,15 +882,22 @@ export default function QuoteLineWorkspacePage() {
             if (id === activeThreadId) handleNewChat();
             await refreshThreads();
           }}
-          onOpenMemoryDrawer={() => setMemoryOpen(true)}
+          onOpenMemoryDrawer={() => {
+            setMobileSidebarOpen(false);
+            setMemoryOpen(true);
+          }}
           memoryCount={memories.length}
         />
 
-        {/* Resizable Split Workspace */}
-        <main className="flex min-w-0 flex-1 flex-col lg:flex-row">
+        {/* Responsive Workspace: Tabbed Full-Height on < lg, Side-by-Side Split on lg+ */}
+        <main
+          style={{ "--split-ratio": `${splitRatio}%` } as React.CSSProperties}
+          className="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row"
+        >
           <div
-            style={{ flexBasis: `${splitRatio}%` }}
-            className="min-h-[45%] min-w-0 border-b border-slate-200 lg:h-full lg:border-r lg:border-b-0 dark:border-slate-800"
+            className={`${
+              mobileView === "chat" ? "flex flex-1 min-h-0" : "hidden"
+            } min-w-0 flex-col lg:flex lg:h-full lg:flex-none lg:shrink-0 lg:basis-[var(--split-ratio)] lg:max-w-[540px] xl:max-w-[600px] lg:border-r lg:border-slate-200 dark:lg:border-slate-800`}
           >
             <ChatPane
               messages={messages}
@@ -874,19 +937,24 @@ export default function QuoteLineWorkspacePage() {
               onApproveAndPreview={() => {
                 setStage("format_showcase");
                 setStudioTab("word");
+                setMobileView("studio");
                 void handleSendMessage("Approve & Preview Word Document (.docx), Excel, PowerPoint, and PDF formats.");
               }}
               onPreviewFormat={(tab, label) => {
                 setStudioTab(tab);
+                setMobileView("studio");
                 void handleSendMessage(label);
               }}
-              onEditManually={() => void handleSyncAndSwitchTab("word")}
+              onEditManually={() => {
+                setMobileView("studio");
+                void handleSyncAndSwitchTab("word");
+              }}
               onToggleWinTheme={handleToggleWinTheme}
               onSlashCommand={handleSlashCommand}
             />
           </div>
 
-          {/* Drag Handle */}
+          {/* Drag Handle (Desktop lg+ only) */}
           <div
             onMouseDown={() => {
               draggingRef.current = true;
@@ -895,7 +963,11 @@ export default function QuoteLineWorkspacePage() {
             title="Drag to resize workspace"
           />
 
-          <div className="min-h-[55%] min-w-0 flex-1 lg:h-full">
+          <div
+            className={`${
+              mobileView === "studio" ? "flex flex-1 min-h-0" : "hidden"
+            } min-w-0 flex-col lg:flex lg:h-full lg:flex-1`}
+          >
             <StudioPane
               activeTab={studioTab}
               onChangeTab={(tab) => void handleSyncAndSwitchTab(tab)}
@@ -904,6 +976,7 @@ export default function QuoteLineWorkspacePage() {
               onUpdateProposal={handleUpdateProposal}
               onResolveGap={(dim: HeatmapDimension) => {
                 const missingList = dim.missing_fields.join(", ") || "open requirements";
+                setMobileView("chat");
                 void handleSendMessage(
                   `Let's resolve the gaps under "${dim.label}" (missing: ${missingList}). Ask me 2 focused questions to fill this in.`
                 );

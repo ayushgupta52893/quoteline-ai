@@ -62,14 +62,14 @@ export default function WordPreview({
   const grandTotal = subtotal + contAmt + taxAmt;
 
   return (
-    <div className="space-y-6 bg-slate-200/70 p-4 sm:p-6 dark:bg-slate-950">
-      <div className="mx-auto flex max-w-[794px] items-center justify-between">
+    <div className="space-y-5 bg-slate-200/70 p-3 sm:space-y-6 sm:p-6 dark:bg-slate-950">
+      <div className="mx-auto flex max-w-[794px] flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
           Paginated A4 Editorial Preview — Click any title or paragraph to edit inline
         </span>
         <button
           onClick={addSection}
-          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-blue-600"
+          className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-blue-600"
         >
           <Plus className="h-3.5 w-3.5" />
           Add Section
@@ -78,7 +78,7 @@ export default function WordPreview({
 
       {/* A4 Cover Page & Executive Summary */}
       <div
-        className={`relative mx-auto max-w-[794px] overflow-hidden rounded-xl border bg-white p-10 text-slate-900 shadow-lg transition-all duration-500 ${
+        className={`relative mx-auto max-w-[794px] overflow-hidden rounded-xl border bg-white p-4 text-slate-900 shadow-lg transition-all duration-500 sm:p-8 lg:p-10 ${
           recentlyUpdated ? "border-blue-500 ring-2 ring-blue-400/50" : "border-slate-300"
         }`}
       >
@@ -107,7 +107,7 @@ export default function WordPreview({
             <input
               value={proposal.title}
               onChange={(e) => onChange({ ...proposal, title: e.target.value })}
-              className="mt-2 w-full border-b border-transparent bg-transparent text-2xl font-bold text-slate-900 outline-none focus:border-blue-400"
+              className="mt-2 w-full border-b border-transparent bg-transparent text-xl font-bold text-slate-900 outline-none focus:border-blue-400 sm:text-2xl"
             />
             <p className="mt-2 text-sm text-slate-500">
               Prepared for <span className="font-semibold text-slate-800">{identity.client_name || "[CLARIFICATION REQUIRED]"}</span>{" "}
@@ -156,7 +156,7 @@ export default function WordPreview({
               value={proposal.executive_summary}
               onChange={(e) => onChange({ ...proposal, executive_summary: e.target.value })}
               rows={4}
-              className="mt-2 w-full rounded-lg border border-transparent bg-transparent p-1 text-xs leading-relaxed text-slate-700 outline-none focus:border-blue-300 focus:bg-blue-50/20"
+              className="mt-2 w-full rounded-lg border border-transparent bg-transparent p-1 text-base leading-relaxed text-slate-700 outline-none focus:border-blue-300 focus:bg-blue-50/20 sm:text-xs"
             />
           </div>
 
@@ -177,7 +177,7 @@ export default function WordPreview({
 
       {/* A4 Body, Diagrams & Embedded Engineering Tables */}
       <div
-        className={`relative mx-auto max-w-[794px] overflow-hidden rounded-xl border bg-white p-10 text-slate-900 shadow-lg transition-all duration-500 ${
+        className={`relative mx-auto max-w-[794px] overflow-hidden rounded-xl border bg-white p-4 text-slate-900 shadow-lg transition-all duration-500 sm:p-8 lg:p-10 ${
           recentlyUpdated ? "border-blue-500 ring-2 ring-blue-400/50" : "border-slate-300"
         }`}
       >
@@ -198,17 +198,17 @@ export default function WordPreview({
           ) : (
             proposal.word_sections.map((sec) => (
               <section key={sec.id} id={sec.id} className="group border-b border-slate-100 pb-5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex flex-1 items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
                     <input
                       value={sec.number}
                       onChange={(e) => updateSection(sec.id, { number: e.target.value })}
-                      className="w-12 rounded border border-transparent bg-transparent text-sm font-bold text-blue-700 outline-none focus:border-blue-300"
+                      className="w-14 shrink-0 rounded border border-transparent bg-transparent text-base font-bold text-blue-700 outline-none focus:border-blue-300 sm:w-12 sm:text-sm"
                     />
                     <input
                       value={sec.title}
                       onChange={(e) => updateSection(sec.id, { title: e.target.value })}
-                      className="flex-1 rounded border border-transparent bg-transparent text-base font-bold text-slate-900 outline-none focus:border-blue-300"
+                      className="min-w-0 flex-1 rounded border border-transparent bg-transparent text-base font-bold text-slate-900 outline-none focus:border-blue-300"
                     />
                   </div>
                   <div className="flex items-center gap-1">
@@ -238,7 +238,7 @@ export default function WordPreview({
                     )}
                     <button
                       onClick={() => deleteSection(sec.id)}
-                      className="rounded p-1 text-slate-300 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                      className="rounded p-1 text-slate-400 opacity-100 transition hover:bg-red-50 hover:text-red-600 lg:text-slate-300 lg:opacity-0 lg:group-hover:opacity-100"
                       title="Delete section"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export default function WordPreview({
                   }}
                   onChange={(e) => updateSection(sec.id, { content: e.target.value })}
                   rows={Math.max(3, Math.min(10, Math.ceil((sec.content || "").length / 95)))}
-                  className="mt-2 w-full rounded-lg border border-transparent bg-transparent p-1.5 text-xs leading-relaxed text-slate-700 outline-none focus:border-blue-300 focus:bg-blue-50/20"
+                  className="mt-2 w-full rounded-lg border border-transparent bg-transparent p-1.5 text-base leading-relaxed text-slate-700 outline-none focus:border-blue-300 focus:bg-blue-50/20 sm:text-xs"
                 />
 
                 {sec.callout && (
@@ -294,28 +294,30 @@ export default function WordPreview({
           {proposal.compliance_matrix.length > 0 && (
             <div id="word-compliance" className="space-y-2">
               <h3 className="text-sm font-bold text-slate-900">Compliance & Standards Matrix</h3>
-              <table className="w-full border-collapse text-[11px]">
-                <thead>
-                  <tr className="bg-slate-900 text-left text-white">
-                    <th className="border border-slate-700 px-2 py-1.5">Clause</th>
-                    <th className="border border-slate-700 px-2 py-1.5">Category</th>
-                    <th className="border border-slate-700 px-2 py-1.5">Requirement</th>
-                    <th className="border border-slate-700 px-2 py-1.5">Status</th>
-                    <th className="border border-slate-700 px-2 py-1.5">Remarks</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {proposal.compliance_matrix.map((row) => (
-                    <tr key={row.id}>
-                      <td className="border border-slate-200 px-2 py-1 font-mono">{row.clause_id}</td>
-                      <td className="border border-slate-200 px-2 py-1">{row.category}</td>
-                      <td className="border border-slate-200 px-2 py-1">{row.requirement}</td>
-                      <td className="border border-slate-200 px-2 py-1 font-semibold">{row.status}</td>
-                      <td className="border border-slate-200 px-2 py-1">{row.remarks}</td>
+              <div className="w-full overflow-x-auto">
+                <table className="w-full min-w-[520px] border-collapse text-[11px]">
+                  <thead>
+                    <tr className="bg-slate-900 text-left text-white">
+                      <th className="border border-slate-700 px-2 py-1.5">Clause</th>
+                      <th className="border border-slate-700 px-2 py-1.5">Category</th>
+                      <th className="border border-slate-700 px-2 py-1.5">Requirement</th>
+                      <th className="border border-slate-700 px-2 py-1.5">Status</th>
+                      <th className="border border-slate-700 px-2 py-1.5">Remarks</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {proposal.compliance_matrix.map((row) => (
+                      <tr key={row.id}>
+                        <td className="border border-slate-200 px-2 py-1 font-mono">{row.clause_id}</td>
+                        <td className="border border-slate-200 px-2 py-1">{row.category}</td>
+                        <td className="border border-slate-200 px-2 py-1">{row.requirement}</td>
+                        <td className="border border-slate-200 px-2 py-1 font-semibold">{row.status}</td>
+                        <td className="border border-slate-200 px-2 py-1">{row.remarks}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 
@@ -325,42 +327,44 @@ export default function WordPreview({
               <h3 className="text-sm font-bold text-slate-900">
                 BOM & Commercial Schedule ({identity.currency})
               </h3>
-              <table className="w-full border-collapse text-[11px]">
-                <thead>
-                  <tr className="bg-slate-900 text-left text-white">
-                    <th className="border border-slate-700 px-2 py-1.5">#</th>
-                    <th className="border border-slate-700 px-2 py-1.5">Item</th>
-                    <th className="border border-slate-700 px-2 py-1.5">Qty</th>
-                    <th className="border border-slate-700 px-2 py-1.5 text-right">Unit Cost</th>
-                    <th className="border border-slate-700 px-2 py-1.5 text-right">Extended</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {proposal.bom_items.map((it) => (
-                    <tr key={it.id}>
-                      <td className="border border-slate-200 px-2 py-1 font-mono">{it.item_no}</td>
-                      <td className="border border-slate-200 px-2 py-1">{it.item}</td>
-                      <td className="border border-slate-200 px-2 py-1">
-                        {it.qty} {it.unit}
+              <div className="w-full overflow-x-auto">
+                <table className="w-full min-w-[520px] border-collapse text-[11px]">
+                  <thead>
+                    <tr className="bg-slate-900 text-left text-white">
+                      <th className="border border-slate-700 px-2 py-1.5">#</th>
+                      <th className="border border-slate-700 px-2 py-1.5">Item</th>
+                      <th className="border border-slate-700 px-2 py-1.5">Qty</th>
+                      <th className="border border-slate-700 px-2 py-1.5 text-right">Unit Cost</th>
+                      <th className="border border-slate-700 px-2 py-1.5 text-right">Extended</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {proposal.bom_items.map((it) => (
+                      <tr key={it.id}>
+                        <td className="border border-slate-200 px-2 py-1 font-mono">{it.item_no}</td>
+                        <td className="border border-slate-200 px-2 py-1">{it.item}</td>
+                        <td className="border border-slate-200 px-2 py-1">
+                          {it.qty} {it.unit}
+                        </td>
+                        <td className="border border-slate-200 px-2 py-1 text-right font-mono">
+                          {it.unit_cost.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                        </td>
+                        <td className="border border-slate-200 px-2 py-1 text-right font-mono font-semibold">
+                          {(it.qty * it.unit_cost).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                        </td>
+                      </tr>
+                    ))}
+                    <tr className="bg-slate-50 font-bold">
+                      <td colSpan={4} className="border border-slate-200 px-2 py-1.5 text-right">
+                        Grand Total (incl. {proposal.contingency_percent}% Contingency & {proposal.tax_rate_percent}% Tax)
                       </td>
-                      <td className="border border-slate-200 px-2 py-1 text-right font-mono">
-                        {it.unit_cost.toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                      </td>
-                      <td className="border border-slate-200 px-2 py-1 text-right font-mono font-semibold">
-                        {(it.qty * it.unit_cost).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      <td className="border border-slate-200 px-2 py-1.5 text-right font-mono text-blue-700">
+                        {identity.currency} {grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </td>
                     </tr>
-                  ))}
-                  <tr className="bg-slate-50 font-bold">
-                    <td colSpan={4} className="border border-slate-200 px-2 py-1.5 text-right">
-                      Grand Total (incl. {proposal.contingency_percent}% Contingency & {proposal.tax_rate_percent}% Tax)
-                    </td>
-                    <td className="border border-slate-200 px-2 py-1.5 text-right font-mono text-blue-700">
-                      {identity.currency} {grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 

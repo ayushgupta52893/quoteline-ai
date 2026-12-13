@@ -67,7 +67,7 @@ export default function StudioPane({
     <div className="flex h-full flex-col bg-slate-50/70 dark:bg-slate-950">
       {/* Studio Tab Bar */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 bg-white/75 px-3 py-2 backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-900/75">
-        <div className="glass-tab-shell flex items-center gap-1 overflow-x-auto rounded-2xl p-1">
+        <div className="glass-tab-shell no-scrollbar flex items-center gap-1 overflow-x-auto whitespace-nowrap rounded-2xl p-1">
           {tabs.map((t) => {
             const Icon = t.icon;
             const active = activeTab === t.id;
@@ -75,7 +75,7 @@ export default function StudioPane({
               <button
                 key={t.id}
                 onClick={() => onChangeTab(t.id)}
-                className={`glass-pill-btn inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                className={`glass-pill-btn inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
                   active
                     ? "bg-slate-900/95 text-white shadow-sm ring-1 ring-slate-900/10 dark:bg-blue-600/90 dark:ring-blue-400/30"
                     : "text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"

@@ -51,15 +51,15 @@ export default function ReadinessHeatmap({
   };
 
   return (
-    <div className="space-y-5 p-5">
+    <div className="space-y-4 p-3 sm:space-y-5 sm:p-5">
       {/* KPI Scorecards */}
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-            <span>Overall Readiness</span>
-            <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 sm:gap-3 xl:grid-cols-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500">
+            <span className="truncate">Overall Readiness</span>
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-1.5 text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
             {proposal.readiness_score}%
           </div>
           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
@@ -70,12 +70,12 @@ export default function ReadinessHeatmap({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-            <span>Compliance Rate</span>
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500">
+            <span className="truncate">Compliance Rate</span>
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-1.5 text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
             {complianceRate}%
           </div>
           <div className="mt-1 text-[11px] text-slate-400">
@@ -83,12 +83,12 @@ export default function ReadinessHeatmap({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-            <span>Open Clarifications</span>
-            <AlertCircle className="h-3.5 w-3.5 text-amber-600" />
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500">
+            <span className="truncate">Open Clarifications</span>
+            <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-1.5 text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
             {openClarifications}
           </div>
           <div className="mt-1 text-[11px] text-slate-400">
@@ -96,12 +96,12 @@ export default function ReadinessHeatmap({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-            <span>Estimated Deal Value</span>
-            <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500">
+            <span className="truncate">Estimated Deal Value</span>
+            <TrendingUp className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-1.5 break-words text-lg font-bold text-slate-900 sm:text-2xl dark:text-white">
             {proposal.identity.currency} {grandTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}
           </div>
           <div className="mt-1 text-[11px] text-slate-400">
@@ -111,7 +111,7 @@ export default function ReadinessHeatmap({
       </div>
 
       {/* 6-Dimension Visual Gap Heatmap */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4 dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -121,7 +121,7 @@ export default function ReadinessHeatmap({
               Click any red or amber cell to ask QuoteLine AI to resolve missing specifications immediately.
             </p>
           </div>
-          <div className="flex items-center gap-2 text-[10px] font-medium">
+          <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-medium sm:gap-2">
             <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-2 py-0.5 text-emerald-800">
               ≥75% Ready
             </span>
@@ -134,23 +134,23 @@ export default function ReadinessHeatmap({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {proposal.heatmap.map((dim) => (
             <button
               key={dim.key}
               onClick={() => onResolveGap(dim)}
-              className={`rounded-xl border p-3.5 text-left transition hover:shadow-md ${cellClasses(dim.score)}`}
+              className={`rounded-xl border p-3 text-left transition hover:shadow-md sm:p-3.5 ${cellClasses(dim.score)}`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold">{dim.label}</span>
-                <span className="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-bold text-slate-900">
+                <span className="text-xs font-semibold sm:text-[13px]">{dim.label}</span>
+                <span className="shrink-0 rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-bold text-slate-900">
                   {dim.score}%
                 </span>
               </div>
               {dim.captured_fields.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1">
                   {dim.captured_fields.slice(0, 3).map((f, i) => (
-                    <span key={i} className="rounded bg-white/70 px-1.5 py-0.5 text-[10px] text-slate-800">
+                    <span key={i} className="max-w-full break-words rounded bg-white/70 px-1.5 py-0.5 text-[10px] text-slate-800">
                       ✓ {f}
                     </span>
                   ))}
@@ -159,7 +159,7 @@ export default function ReadinessHeatmap({
               {dim.missing_fields.length > 0 && (
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {dim.missing_fields.slice(0, 3).map((m, i) => (
-                    <span key={i} className="rounded bg-black/5 px-1.5 py-0.5 text-[10px] font-medium">
+                    <span key={i} className="max-w-full break-words rounded bg-black/5 px-1.5 py-0.5 text-[10px] font-medium">
                       ? {m}
                     </span>
                   ))}
@@ -171,7 +171,7 @@ export default function ReadinessHeatmap({
       </div>
 
       {/* Client Intelligence Brief */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Globe className={`h-4 w-4 ${clientResearch?.grounded === false ? "text-amber-600" : "text-emerald-600"}`} />
